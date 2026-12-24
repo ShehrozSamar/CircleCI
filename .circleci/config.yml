@@ -5,10 +5,15 @@ jobs:
       - image: alpine:3.15
         auth:
           username: mydockerhub-user
-          password: $DOCKERHUB_PASSWORD 
+          password: $DOCKERHUB_PASSWORD
     steps:
       - run:
           name: The First Step
           command: |
             echo 'Hello world'
-            echo 'this is the deliery pipeline'
+            echo 'this is the delivery pipeline'
+
+workflows:
+  build-workflow:
+    jobs:
+      - build
