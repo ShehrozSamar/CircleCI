@@ -13,4 +13,4 @@ The configuration lives in `.circleci/config.yml` (config version 2.1):
 ## Setup notes
 
 - Connect this repository as a project in CircleCI for the pipeline to run on push.
-- The Docker executor currently declares Docker Hub authentication with the placeholder username `mydockerhub-user` and the password read from the `DOCKERHUB_PASSWORD` environment variable. Replace the username with a real Docker Hub account and set `DOCKERHUB_PASSWORD` in the CircleCI project settings — or remove the `auth` block entirely, since the public `alpine` image does not require authentication to pull.
+- The `alpine:3.15` image is public, so no Docker Hub authentication is needed. If you switch to a private image, add an `auth` block with your own Docker Hub username and a `DOCKERHUB_PASSWORD` environment variable set in CircleCI project settings.
